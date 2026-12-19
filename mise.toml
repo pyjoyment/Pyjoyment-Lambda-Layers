@@ -1,6 +1,6 @@
 [tools]
 opentofu = "1.13.12"
-python = "3.15.2"
+python = "3.15.3"
 uv = "0.14.0"
 
 [settings]
