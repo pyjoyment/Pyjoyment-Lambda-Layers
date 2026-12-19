@@ -42,9 +42,9 @@
       "enabled": false
     },
     {
-      "description": "The distributions of the group pyjoyment, as Pyjoyment and Pyjo-AWS, are released by the same maintainers, and a release of Pyjoyment gives the new layers, so they do not wait for minimumReleaseAge.",
+      "description": "The distributions of the group pyjoyment, as Pyjoyment and Pyjo-AWS, are released by the same maintainers, and a release of Pyjoyment gives the new layers, so they do not wait for minimumReleaseAge. They are matched by name, as some of them have no URL of the source on PyPI.",
       "matchDatasources": ["pypi"],
-      "matchPackageNames": ["/^pyjo(yment|-.+)$/i"],
+      "matchPackageNames": ["/^pyjo(yment)?([-_.].+)?$/i"],
       "minimumReleaseAge": "0 days"
     }
   ],
