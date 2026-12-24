@@ -7,8 +7,9 @@ license = "Artistic-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Piotr Roszatycki", email = "piotr.roszatycki@gmail.com" }]
 requires-python = ">=3.12"
-# The Pyjoyment and the Pyjo-AWS of the layer of Pyjoyment, which Renovate bumps in uv.lock
-dependencies = ["Pyjo-AWS>=0.2.0", "Pyjoyment>=0.7.0"]
+# The Pyjoyment and the Pyjo-AWS of the layer of Pyjoyment: exact versions, so that only their pull requests of Renovate
+# move them, not a lock file maintenance
+dependencies = ["Pyjo-AWS==0.2.0", "Pyjoyment==0.7.0"]
 
 # Not a package: the repository builds and publishes the layers, and installs nothing of its own
 [tool.uv]

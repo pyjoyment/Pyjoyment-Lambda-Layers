@@ -27,7 +27,7 @@
   "lockFileMaintenance": {
     "description": [
       "mise.lock pins a checksum and a URL per tool per platform, but a local `mise install` re-locks only the platform it runs on and silently leaves the others stale.",
-      "Lock file maintenance runs plain `mise lock`, which refreshes every tool on every platform already in the file, and `uv lock --upgrade`, which moves the dependencies of uv.lock, as Pyjoyment, to their latest releases.",
+      "Lock file maintenance runs plain `mise lock`, which refreshes every tool on every platform already in the file, and `uv lock --upgrade`, which moves the dependencies of uv.lock to their latest releases, but not Pyjoyment and Pyjo-AWS, whose exact versions in pyproject.toml have pull requests of their own.",
       "Defaults are disabled and weekly, hence the explicit settings."
     ],
     "enabled": true,
@@ -46,6 +46,14 @@
       "matchDatasources": ["pypi"],
       "matchPackageNames": ["/^pyjo(yment)?([-_.].+)?$/i"],
       "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "opentofu of mise.toml and the linter tofu of .trunk/trunk.yaml, which formats the files of tofu/, are the same release of OpenTofu, in one pull request.",
+      "matchPackageNames": ["opentofu/opentofu"],
+      "groupName": "opentofu",
+      "group": {
+        "commitMessageTopic": "dependency opentofu"
+      }
     },
     {
       "description": "uv of mise.toml, the uv of the workflows, which setup-uv installs, and the action setup-uv itself are the releases of astral-sh, in one pull request, titled as the one of mise.toml, with the version of uv: Renovate drops the version from the title of a group of several versions, so the suffix gives it when setup-uv is in the group.",

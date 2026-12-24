@@ -40,7 +40,10 @@ The command line of Pyjoyment builds the files, `generate lambda-zip`, whose
 files of the same input are the same. The build of Python is the one that the
 uv of `mise.toml` installs, so a bump of uv gives a new layer of Python with
 the same Pyjoyment, and the Pyjoyment and the Pyjo-AWS of the layers are those
-of `uv.lock`.
+of `uv.lock`. `pyproject.toml` names their exact versions, with `==`, so that a
+new one comes to the layers with its pull request of Renovate only: with `>=`,
+a lock file maintenance, which merges itself, would move `uv.lock`, and the
+next Publish would publish it.
 
 Pyjo-AWS is in the layer of Pyjoyment, so that a function on the public layers
 calls AWS without a dependency of its own, as a function of
@@ -259,6 +262,10 @@ trunk check --all --no-fix
 actionlint is the one of the maintained fork kjanat/actionlint, as in
 Pyjoyment: `downloads` in `.trunk/trunk.yaml` replaces the URLs of the plugin
 with those of the fork, whose files have the same names.
+
+OpenTofu has one version, of `mise.toml` and of the linter `tofu` of
+`.trunk/trunk.yaml`, where `!` keeps it from `trunk upgrade`: Renovate bumps
+both in one pull request, by the group `opentofu` of `.renovaterc.json`.
 
 Biome formats and lints JSON, Markdown and YAML, with `biome.jsonc`, and
 yamllint checks what Biome does not, as the duplicated keys. The version of

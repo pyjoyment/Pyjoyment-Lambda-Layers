@@ -34,6 +34,6 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pyjo-aws", specifier = ">=0.2.0" },
-    { name = "pyjoyment", specifier = ">=0.7.0" },
+    { name = "pyjo-aws", specifier = "==0.2.0" },
+    { name = "pyjoyment", specifier = "==0.7.0" },
 ]
