@@ -120,7 +120,7 @@ lint:
     - taplo@0.10.0
     # Renovate bumps it with opentofu of mise.toml, in one pull request; the !
     # keeps it from trunk upgrade
-    - tofu@1.13.12! # datasource=github-releases depName=opentofu/opentofu
+    - tofu@1.13.13! # datasource=github-releases depName=opentofu/opentofu
     # yamllint checks what Biome does not, as the duplicated keys and the
     # values that YAML 1.1 reads otherwise
     - yamllint@1.38.0
