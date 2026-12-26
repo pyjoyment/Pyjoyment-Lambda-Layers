@@ -25,9 +25,7 @@ them in its ZIP file.
 - `pyjoyment-0_3_0-python3_14`, `pyjoyment-0_3_0-python3_14t`, ...: a
   version of Pyjoyment and [Pyjo-AWS](https://github.com/pyjoyment/Pyjo-AWS),
   for both architectures, with the layer of Python on `provided.al2023` or on
-  the runtime of Python of AWS Lambda of the same version. The plugin
-  `CloudWatch` of Pyjo-AWS gives the metrics of a function to Amazon CloudWatch
-  through its log: `plugin('CloudWatch', namespace='Shop')`.
+  the runtime of Python of AWS Lambda of the same version.
 
 The layers are published by the account `959435416781` in the commercial
 regions of AWS, as

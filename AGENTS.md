@@ -56,16 +56,9 @@ architecture, where the layer is of none: `Pyjo.AWS.ECDSA` signs with Python
 then. The layer of Pyjoyment of `generate lambda-zip` has the files of the
 `RECORD` of Pyjoyment only, so `build` passes `--layer-package` for each
 distribution of `LAYERED` of `LambdaLayers`, which moves it to the layer with
-its `dist-info`, and fails when the layer has not its files that `LAYERED`
-names or its `dist-info`, as the dry run of a pull request of Renovate that
-bumps Pyjoyment then shows. The files are the package of Pyjo-AWS and its plugin
-`Pyjoyment.Plugin.CloudWatch`, which is in the namespace of Pyjoyment.
-
-The metrics of a function go to CloudWatch with that plugin, which writes them to
-the log. Pyjo-OpenTelemetry is not in the layer, as it sends them with requests,
-which make an invocation longer, nor is Pyjo-Prometheus, as Lambda has no server
-that Prometheus could scrape; a function that needs one has it as a dependency of
-its own.
+its `dist-info`, and fails when the layer has not its package or its
+`dist-info`, as the dry run of a pull request of Renovate that bumps
+Pyjoyment then shows.
 
 `layers.py` is an application of `Pyjoyment.Lite`, whose configuration is
 `layers.toml` of `TOMLConfig`, with the versions of Python, the architectures

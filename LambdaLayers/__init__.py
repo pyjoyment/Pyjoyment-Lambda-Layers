@@ -50,9 +50,8 @@ from typing import Any, cast
 LAYERS = '/2018-10-31/layers'
 
 # The distributions that the layer of Pyjoyment has besides Pyjoyment, which --layer-package of generate lambda-zip moves
-# there with their metadata, and a file of each of their packages, as the plugin that Pyjo-AWS adds to the namespace of
-# Pyjoyment
-LAYERED = {'Pyjo-AWS': ('Pyjo/AWS/__init__.py', 'Pyjoyment/Plugin/CloudWatch.py')}
+# there with their metadata, and their packages
+LAYERED = {'Pyjo-AWS': 'Pyjo/AWS'}
 
 # The layers of Pyjoyment of a version of Pyjoyment, whose alias in the index is the name without it
 VERSIONED = re.compile(r'^pyjoyment-[^-]+-(python[^-]+)$')
@@ -101,20 +100,20 @@ def build(home: Pyjo.File.object, python: str, arch: str, dist: Pyjo.File.object
 
 
 def missing(path: Pyjo.File.object) -> list[str]:
-    """The distributions of LAYERED that a ZIP file of the layer of Pyjoyment has not in its site-packages, as one of
-    their files or their metadata, of the name that PEP 503 normalizes with `_`."""
+    """The distributions of LAYERED that a ZIP file of the layer of Pyjoyment has not in its site-packages, as their
+    package or their metadata, of the name that PEP 503 normalizes with `_`."""
     with zipfile.ZipFile(path) as file:
         names = file.namelist()
 
-    def has(distribution: str, files: tuple[str, ...]) -> bool:
+    def has(distribution: str, package: str) -> bool:
         metadata = re.compile(
             rf'/site-packages/{re.sub(r"[-_.]+", "_", distribution)}-[^/]+\.dist-info/METADATA$', re.I
         )
-        return all(any(n.endswith(f'/site-packages/{f}') for n in names) for f in files) and any(
+        return any(n.endswith(f'/site-packages/{package}/__init__.py') for n in names) and any(
             metadata.search(n) for n in names
         )
 
-    return [d for d, f in LAYERED.items() if not has(d, f)]
+    return [d for d, p in LAYERED.items() if not has(d, p)]
 
 
 def publications(config: Config, python: str | None, arch: str | None) -> list[tuple[str, dict[str, Any]]]:
