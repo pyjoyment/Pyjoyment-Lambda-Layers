@@ -16,12 +16,12 @@ LambdaLayers.Command.build - Build command
                                layers.toml by default
 
 :mod:`LambdaLayers.Command.build` builds the layers in ``dist``, with
-``generate lambda-zip`` of Pyjoyment and the Pyjoyment and Pyjo-AWS of
-``uv.lock``, as ``python3_14-arm64.zip`` and
+``generate lambda-zip`` of Pyjoyment and the distributions of ``uv.lock``, as
+``python3_14-arm64.zip`` and
 ``pyjoyment-0_3_0-python3_14.zip``, which it logs in the log of the
-application, with Pyjo-AWS in the layer of Pyjoyment by ``--layer-package``.
-It fails if the layer of Pyjoyment has not the package or the metadata of
-Pyjo-AWS.
+application, with Pyjo-AWS and Pyjo-OpenTelemetry in the layer of Pyjoyment by
+``--layer-package``. It fails if the layer of Pyjoyment has not the package or
+the metadata of one of them.
 """
 
 import LambdaLayers

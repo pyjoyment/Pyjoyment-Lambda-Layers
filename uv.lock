@@ -15,6 +15,18 @@ wheels = [
 ]
 
 [[package]]
+name = "pyjo-opentelemetry"
+version = "0.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pyjoyment" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e3/d0/6c51c6c81017c39b4c7f274488e0f1381383af715473b9bf276f601e2b9c/pyjo_opentelemetry-0.2.0.tar.gz", hash = "sha256:1134b8a3fbcf9f206f49f81e07f3feddcb3cd5dd00c17e92f9a322d4b9aa939f", size = 33761, upload-time = "2026-12-26T23:04:20.281Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b5/6a/6d656a53407f56977616ba53864b0d22074166123ebca5ccce35ed2ef321/pyjo_opentelemetry-0.2.0-py3-none-any.whl", hash = "sha256:8bac336793e1c06758cbe411f55e3c967ecb287af401ccc3219a8d720a9697dd", size = 21551, upload-time = "2026-12-26T23:04:18.958Z" },
+]
+
+[[package]]
 name = "pyjoyment"
 version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -29,11 +41,13 @@ version = "0"
 source = { virtual = "." }
 dependencies = [
     { name = "pyjo-aws" },
+    { name = "pyjo-opentelemetry" },
     { name = "pyjoyment" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pyjo-aws", specifier = "==0.3.0" },
+    { name = "pyjo-opentelemetry", specifier = "==0.2.0" },
     { name = "pyjoyment", specifier = "==0.7.1" },
 ]

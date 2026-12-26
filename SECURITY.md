@@ -61,8 +61,9 @@ its ARN.
 
 In scope is everything this repository builds and publishes:
 
-- the layers: how Python, Pyjoyment and Pyjo-AWS are packaged into them,
-  their contents beyond what these ship, and their permissions,
+- the layers: how Python, Pyjoyment, Pyjo-AWS and Pyjo-OpenTelemetry are
+  packaged into them, their contents beyond what these ship, and their
+  permissions,
 - the index of the layers, `layers.json` of the releases,
 - the commands of `layers.py` and the modules of `LambdaLayers`,
 - the configuration of the account `959435416781` in `tofu/`, as the roles
@@ -76,6 +77,8 @@ Report these elsewhere:
 - vulnerabilities in Pyjo-AWS, which the layer of Pyjoyment has and which
   signs the requests of the publication to AWS, to
   [Pyjo-AWS](https://github.com/pyjoyment/Pyjo-AWS/security),
+- vulnerabilities in Pyjo-OpenTelemetry, which the layer of Pyjoyment has, to
+  [Pyjo-OpenTelemetry](https://github.com/pyjoyment/Pyjo-OpenTelemetry/security),
 - vulnerabilities in Python itself, to the
   [Python Security Response Team](https://www.python.org/dev/security/),
 - vulnerabilities in the builds of python-build-standalone, which the layers
