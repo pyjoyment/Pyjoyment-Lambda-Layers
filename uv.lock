@@ -4,23 +4,23 @@ requires-python = ">=3.12"
 
 [[package]]
 name = "pyjo-aws"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyjoyment" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/87/3369283bcf94c9907e46ec084cfcfbe2f6e43d146f4a16eb56f9ac704e11/pyjo_aws-0.2.0.tar.gz", hash = "sha256:c0d9b81682149a3b55f502b1de9b10b2e9b315842c56ef0f4d2c8d55ca4e1822", size = 99406, upload-time = "2026-12-19T21:53:24.095Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2f/6c/5f64fc87f23ae7646968d24c4598a0797c6ba89a1b8c96594404c8f0da32/pyjo_aws-0.3.0.tar.gz", hash = "sha256:2f29e391d5e446bb221c7e27e406bed805fae9f4fac99d59c7e86ed7fba0887f", size = 120328, upload-time = "2026-12-26T21:35:55.815Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/0d/8acb766e5c4d6131e91d177b4134e035100f1da1070e9cef29b044a37332/pyjo_aws-0.2.0-py3-none-any.whl", hash = "sha256:918314c44aa61557d1dba3be2b33185d1b619186d8f02f702729be79ddee305d", size = 62942, upload-time = "2026-12-19T21:53:22.887Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/b5/eb3e5d8b6de59ac7f654bd32184413891663c0ebb43e0bdb057d558368b6/pyjo_aws-0.3.0-py3-none-any.whl", hash = "sha256:361ad5c476d5314c76237075161ff7b6819661654efeab1c908c7d591938ae7c", size = 73960, upload-time = "2026-12-26T21:35:54.603Z" },
 ]
 
 [[package]]
 name = "pyjoyment"
-version = "0.7.0"
+version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c9/cd/eb53c835b2afbef208c6d1cb751e2878bfbc1ba882f803033d3b34b2cba2/pyjoyment-0.7.0.tar.gz", hash = "sha256:e1cee6aea11c2b8ce137d38e6da26d906ec5a7bd35168ac5e5fb1565ea9fb728", size = 2394644, upload-time = "2026-12-24T13:01:10.273Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ad/48/2cf422c7f0bad056ce44ec5ab0d538fba602eef0000a7dac80b22d2e33d2/pyjoyment-0.7.1.tar.gz", hash = "sha256:3a1adb426140cb81655d4ad3724c5a114076419c4b423549b5f4005ad1495b0d", size = 2472528, upload-time = "2026-12-26T20:44:51.601Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/93/68/0927f3ba72a54e8a1769a4cd65807ab7ce4c5328fbb8c0ffcac584a95a76/pyjoyment-0.7.0-py3-none-any.whl", hash = "sha256:7e47ff996de0a135cae1ab048c9fc3aa2d8d3bba89677883266f1ae2a9ce29c4", size = 1410706, upload-time = "2026-12-24T13:01:08.464Z" },
+    { url = "https://files.pythonhosted.org/packages/15/a9/fe456c5fe8a98de6071962538392b429aff0ff29d4f0d2659398a3e6b910/pyjoyment-0.7.1-py3-none-any.whl", hash = "sha256:d7d29d5682a8c62b9d33a281483a2b42760801a1b447c8ce9d346ef01d66abde", size = 1442815, upload-time = "2026-12-26T20:44:49.991Z" },
 ]
 
 [[package]]
@@ -34,6 +34,6 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pyjo-aws", specifier = "==0.2.0" },
-    { name = "pyjoyment", specifier = "==0.7.0" },
+    { name = "pyjo-aws", specifier = "==0.3.0" },
+    { name = "pyjoyment", specifier = "==0.7.1" },
 ]
