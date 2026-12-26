@@ -23,9 +23,10 @@ them in its ZIP file.
   runtime `provided.al2023`, of one version and one architecture, the
   free-threaded build too.
 - `pyjoyment-0_3_0-python3_14`, `pyjoyment-0_3_0-python3_14t`, ...: a
-  version of Pyjoyment and [Pyjo-AWS](https://github.com/pyjoyment/Pyjo-AWS),
-  for both architectures, with the layer of Python on `provided.al2023` or on
-  the runtime of Python of AWS Lambda of the same version.
+  version of Pyjoyment, [Pyjo-AWS](https://github.com/pyjoyment/Pyjo-AWS) and
+  [Pyjo-OpenTelemetry](https://github.com/pyjoyment/Pyjo-OpenTelemetry), for
+  both architectures, with the layer of Python on `provided.al2023` or on the
+  runtime of Python of AWS Lambda of the same version.
 
 The layers are published by the account `959435416781` in the commercial
 regions of AWS, as
@@ -69,5 +70,5 @@ gh release list --repo pyjoyment/Pyjoyment-Lambda-Layers --limit 1000 \
 
 ## License
 
-Artistic License 2.0 for Pyjoyment, Pyjo-AWS and this repository, and the license of the
-Python Software Foundation for Python.
+Artistic License 2.0 for Pyjoyment, Pyjo-AWS, Pyjo-OpenTelemetry and this
+repository, and the license of the Python Software Foundation for Python.

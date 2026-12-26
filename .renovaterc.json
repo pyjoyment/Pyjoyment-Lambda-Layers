@@ -27,7 +27,7 @@
   "lockFileMaintenance": {
     "description": [
       "mise.lock pins a checksum and a URL per tool per platform, but a local `mise install` re-locks only the platform it runs on and silently leaves the others stale.",
-      "Lock file maintenance runs plain `mise lock`, which refreshes every tool on every platform already in the file, and `uv lock --upgrade`, which moves the dependencies of uv.lock to their latest releases, but not Pyjoyment and Pyjo-AWS, whose exact versions in pyproject.toml have pull requests of their own.",
+      "Lock file maintenance runs plain `mise lock`, which refreshes every tool on every platform already in the file, and `uv lock --upgrade`, which moves the dependencies of uv.lock to their latest releases, but not Pyjoyment, Pyjo-AWS and Pyjo-OpenTelemetry, whose exact versions in pyproject.toml have pull requests of their own.",
       "Defaults are disabled and weekly, hence the explicit settings."
     ],
     "enabled": true,

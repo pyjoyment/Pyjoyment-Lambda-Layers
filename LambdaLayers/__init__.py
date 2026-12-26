@@ -12,10 +12,10 @@ and of the architectures of ``layers.toml``, for the commands of
 ``layers.py``, :mod:`LambdaLayers.Command.build`,
 :mod:`LambdaLayers.Command.matrix` and :mod:`LambdaLayers.Command.publish`:
 ``python3_14-arm64``, Python for one architecture, and
-``pyjoyment-0_3_0-python3_14``, Pyjoyment and Pyjo-AWS for both, which is
-the same file for both, so the build of each architecture writes it, and the
-first architecture of ``layers.toml`` publishes it. The index of the layers
-has its alias too, ``pyjoyment-python3_14``, with the same ARNs.
+``pyjoyment-0_3_0-python3_14``, Pyjoyment, Pyjo-AWS and Pyjo-OpenTelemetry for
+both, which is the same file for both, so the build of each architecture writes
+it, and the first architecture of ``layers.toml`` publishes it. The index of the
+layers has its alias too, ``pyjoyment-python3_14``, with the same ARNs.
 
 The APIs of AWS are called with the clients of :mod:`Pyjo.AWS.Client`, of
 :func:`clients`.
@@ -51,7 +51,7 @@ LAYERS = '/2018-10-31/layers'
 
 # The distributions that the layer of Pyjoyment has besides Pyjoyment, which --layer-package of generate lambda-zip moves
 # there with their metadata, and their packages
-LAYERED = {'Pyjo-AWS': 'Pyjo/AWS'}
+LAYERED = {'Pyjo-AWS': 'Pyjo/AWS', 'Pyjo-OpenTelemetry': 'Pyjo/OpenTelemetry'}
 
 # The layers of Pyjoyment of a version of Pyjoyment, whose alias in the index is the name without it
 VERSIONED = re.compile(r'^pyjoyment-[^-]+-(python[^-]+)$')
@@ -131,9 +131,10 @@ def publications(config: Config, python: str | None, arch: str | None) -> list[t
             result.append((python_layer(version, architecture), params))
             if architecture == config['architectures'][0]:
                 runtime = f'python{version}'
-                pyjoyment, aws = importlib.metadata.version('Pyjoyment'), importlib.metadata.version('Pyjo-AWS')
+                pyjoyment = importlib.metadata.version('Pyjoyment')
+                layered = ' and '.join(f'{d} {importlib.metadata.version(d)}' for d in LAYERED)
                 params = {
-                    'Description': f'Pyjoyment {pyjoyment} and Pyjo-AWS {aws} for Python {version}',
+                    'Description': f'Pyjoyment {pyjoyment} with {layered} for Python {version}',
                     'CompatibleRuntimes': ['provided.al2023', *([runtime] if runtime in config['runtimes'] else [])],
                     'CompatibleArchitectures': config['architectures'],
                     'LicenseInfo': 'Artistic-2.0',

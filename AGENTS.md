@@ -18,7 +18,7 @@ The names are predictable, as a user writes them in an ARN, and have only
   Python of python-build-standalone for one architecture, for
   `provided.al2023`.
 - `pyjoyment-<major>_<minor>_<patch>-python<major>_<minor>[t]`:
-  `pyjoyment.zip`, Pyjoyment and Pyjo-AWS in
+  `pyjoyment.zip`, Pyjoyment, Pyjo-AWS and Pyjo-OpenTelemetry in
   `python/lib/python3.X/site-packages`, whose path and bytecode are of one
   version of Python but of no architecture, for `provided.al2023` and the
   runtime of Python of AWS Lambda of the same version.
@@ -31,15 +31,15 @@ the characters that Lambda does not take, as the dots, so that a function of
 `generate lambda-zip --function-only`, which tells the version of Pyjoyment
 that it was built with, takes the layer of that version by its name: the
 number of a version of a layer tells nothing, and the description of a layer
-is not in its ARN. The version of Pyjo-AWS is in the description only, so its
-bump is a new version of the same layer. A release of Pyjoyment gives new
-layers, and those of the previous version get no new versions after it, not
-even of a fix of the build.
+is not in its ARN. The versions of Pyjo-AWS and Pyjo-OpenTelemetry are in the
+description only, so their bump is a new version of the same layer. A release
+of Pyjoyment gives new layers, and those of the previous version get no new
+versions after it, not even of a fix of the build.
 
 The command line of Pyjoyment builds the files, `generate lambda-zip`, whose
 files of the same input are the same. The build of Python is the one that the
 uv of `mise.toml` installs, so a bump of uv gives a new layer of Python with
-the same Pyjoyment, and the Pyjoyment and the Pyjo-AWS of the layers are those
+the same Pyjoyment, and the distributions of the layer of Pyjoyment are those
 of `uv.lock`. `pyproject.toml` names their exact versions, with `==`, so that a
 new one comes to the layers with its pull request of Renovate only: with `>=`,
 a lock file maintenance, which merges itself, would move `uv.lock`, and the
@@ -59,6 +59,12 @@ distribution of `LAYERED` of `LambdaLayers`, which moves it to the layer with
 its `dist-info`, and fails when the layer has not its package or its
 `dist-info`, as the dry run of a pull request of Renovate that bumps
 Pyjoyment then shows.
+
+Pyjo-OpenTelemetry is in the layer in the same way, so that a function sends its
+metrics without a dependency of its own: it is small and depends on Pyjoyment
+only. Its plugin sends them at the end of each invocation, where the plugin
+`CloudWatch` of Pyjo-AWS writes them to the log. Pyjo-Prometheus is not in the
+layer, as Lambda has no server that Prometheus could scrape.
 
 `layers.py` is an application of `Pyjoyment.Lite`, whose configuration is
 `layers.toml` of `TOMLConfig`, with the versions of Python, the architectures
