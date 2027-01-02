@@ -12,7 +12,7 @@ requires-python = ">=3.12"
 dependencies = [
   "Pyjo-AWS==0.3.0",
   "Pyjo-OpenTelemetry==0.2.0",
-  "Pyjoyment==0.7.1",
+  "Pyjoyment==0.8.0",
 ]
 
 # Not a package: the repository builds and publishes the layers, and installs nothing of its own
